@@ -5,6 +5,7 @@ int main()
 {
     struct No *raiz = NULL;
     struct No *arvoreVazia = NULL;
+    struct No *resultado = NULL;
 
     raiz = inserirArvore(raiz, 20);
     raiz = inserirArvore(raiz, 30);
@@ -22,13 +23,31 @@ int main()
     raiz = inserirArvore(raiz, 60);
     raiz = inserirArvore(raiz, 1);
     imprimirArvore(raiz);
-    printf("------\n");
     if (arvoreVazia == NULL)
     {
         printf("Arvore vazia!\n");
+        printf("------\n");
     }
     else
     {
         imprimirArvore(arvoreVazia);
     }
+
+    resultado = buscarArvore(raiz, 35);
+    if (resultado == NULL)
+    {
+        printf("Nao encontrou nada!\n");
+    }
+    else
+    {
+        printf("Encontrou: %d\n", resultado->valor);
+        printf("------\n");
+    }
+
+    printf("Pre-Ordem:\n");
+    imprimirArvorePreOrdem(raiz);
+    printf("------\n");
+    printf("Pos-Ordem:\n");
+    imprimirArvorePosOrdem(raiz);
+    printf("------\n");
 }
